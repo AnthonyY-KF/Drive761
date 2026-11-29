@@ -156,7 +156,7 @@ document.getElementById("flashNumber");
 let interval=setInterval(()=>{
 
 flash.innerText=
-Math.floor(Math.random()*100)+1;
+Math.floor(Math.random()*200)+1;
 
 },50);
 
