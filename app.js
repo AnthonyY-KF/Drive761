@@ -1,6 +1,7 @@
 const ADMIN_PASSWORD = "Drive761!";
 
 let adminUnlocked = false;
+let currentDraw = null;
 
 if(!localStorage.getItem("blackFridayFunDoors")){
 
@@ -288,10 +289,15 @@ document
 .innerText=
 "Centre "+centre;
 
+currentDraw = {
+centre: centre,
+door: door,
+prize: prize
+};
+
 document
-.getElementById("doorText")
-.innerText=
-"Door "+door;
+.getElementById("voidDrawBtn")
+.style.display = adminUnlocked ? "block" : "none";
 
 document
 .getElementById("revealOverlay")
@@ -307,6 +313,72 @@ updatePrizeCounts();
 updateLeaderboard();
 updateRecentWinners();
 updateCurrentLeader();
+
+}
+
+function voidDraw(){
+
+if(!adminUnlocked || !currentDraw){
+alert("Admin access required.");
+return;
+}
+
+if(!confirm("Void this draw? The door and prize will be returned.")){
+return;
+}
+
+let results =
+JSON.parse(
+localStorage.getItem("blackFridayFunResults")
+) || [];
+
+let opened =
+JSON.parse(
+localStorage.getItem("blackFridayFunOpenedDoors")
+) || [];
+
+const drawToVoid = currentDraw;
+
+// Remove only this centre's specific draw
+results = results.filter(r =>
+!(r.centre === drawToVoid.centre &&
+  r.door === drawToVoid.door)
+);
+
+// Return the door to circulation
+const doorIndex = drawToVoid.door - 1;
+
+opened = opened.filter(i => i !== doorIndex);
+
+localStorage.setItem(
+"blackFridayFunResults",
+JSON.stringify(results)
+);
+
+localStorage.setItem(
+"blackFridayFunOpenedDoors",
+JSON.stringify(opened)
+);
+
+// Clear the current draw
+currentDraw = null;
+
+// Hide the void button
+document
+.getElementById("voidDrawBtn")
+.style.display = "none";
+
+// Close the prize reveal
+closeReveal();
+
+// Refresh campaign displays
+updateStatus();
+updatePrizeCounts();
+updateLeaderboard();
+updateRecentWinners();
+updateCurrentLeader();
+
+alert("Draw voided. The door and prize have been returned.");
 
 }
 
@@ -470,7 +542,7 @@ document.createElement("a");
 a.href = url;
 
 a.download =
-"WorldCupGeoResults.csv";
+"BlackFridayFun.csv";
 
 a.click();
 
