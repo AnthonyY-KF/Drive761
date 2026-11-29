@@ -148,9 +148,7 @@ document
 .getElementById("spinnerOverlay")
 .style.display="flex";
 
-document
-.getElementById("drumroll")
-.play();
+
 
 let flash =
 document.getElementById("flashNumber");
