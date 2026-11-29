@@ -6,18 +6,45 @@ if(!localStorage.getItem("worldCupGeoDoors")){
 
 let prizes = [];
 
-// 4 Delivered Drinks
+// Black Friday Fun - 40 Prizes
+
+// 2 Lunch for Centre
+for(let i=0;i<2;i++){
+prizes.push("Lunch for Centre");
+}
+
+// 2 x 9 Monster
+for(let i=0;i<2;i++){
+prizes.push("9 Monster");
+}
+
+// 2 x 12 Red Bull
+for(let i=0;i<2;i++){
+prizes.push("12 Red Bull");
+}
+
+// 4 x 4 Red Bull
 for(let i=0;i<4;i++){
-prizes.push("Delivered Drinks");
+prizes.push("4 Red Bull");
 }
 
-// 10 Sweet Tubs
+// 10 Celebrations Box
 for(let i=0;i<10;i++){
-prizes.push("Sweet Tub");
+prizes.push("Celebrations Box");
 }
 
-// 86 No Win
-for(let i=0;i<86;i++){
+// 10 Quality Street Box
+for(let i=0;i<10;i++){
+prizes.push("Quality Street Box");
+}
+
+// 10 Roses Box
+for(let i=0;i<10;i++){
+prizes.push("Roses Box");
+}
+
+// 160 No Win
+for(let i=0;i<160;i++){
 prizes.push("No Win");
 }
 
@@ -38,7 +65,7 @@ JSON.stringify(prizes)
 );
 
 localStorage.setItem(
-"openedDoors",
+"blackFridayFunOpenedDoors",
 JSON.stringify([])
 );
 
@@ -93,7 +120,7 @@ localStorage.getItem(
 const opened =
 JSON.parse(
 localStorage.getItem(
-"openedDoors"
+"blackFridayFunOpenedDoors"
 )
 );
 
@@ -148,7 +175,7 @@ Math.random()*available.length
 opened.push(selectedIndex);
 
 localStorage.setItem(
-"openedDoors",
+"blackFridayFunOpenedDoors",
 JSON.stringify(opened)
 );
 
@@ -293,7 +320,7 @@ function updateStatus(){
 let opened=
 JSON.parse(
 localStorage.getItem(
-"openedDoors"
+"blackFridayFunOpenedDoors"
 )
 );
 
@@ -474,7 +501,7 @@ localStorage.removeItem(
 );
 
 localStorage.removeItem(
-"openedDoors"
+"blackFridayFunOpenedDoors"
 );
 
 localStorage.removeItem(
