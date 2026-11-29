@@ -70,7 +70,7 @@ JSON.stringify([])
 );
 
 localStorage.setItem(
-"results",
+"blackFridayFunResults",
 JSON.stringify([])
 );
 
@@ -213,7 +213,7 @@ prize
 let results=
 JSON.parse(
 localStorage.getItem(
-"results"
+"blackFridayFunResults"
 )
 );
 
@@ -227,7 +227,7 @@ date:new Date()
 });
 
 localStorage.setItem(
-"results",
+"blackFridayFunResults",
 JSON.stringify(results)
 );
 
@@ -340,7 +340,7 @@ function updateLeaderboard(){
 let results=
 JSON.parse(
 localStorage.getItem(
-"results"
+"blackFridayFunResults"
 )
 );
 
@@ -399,35 +399,34 @@ function updatePrizeCounts(){
 
 const results =
 JSON.parse(
-localStorage.getItem("results")
+localStorage.getItem("blackFridayFunResults")
 ) || [];
 
-let drinksWon = 0;
-let sweetsWon = 0;
+const prizeTotals = {
+"Lunch for Centre": 2,
+"9 Monster": 2,
+"12 Red Bull": 2,
+"4 Red Bull": 4,
+"Celebrations Box": 10,
+"Quality Street Box": 10,
+"Roses Box": 10
+};
 
 results.forEach(r=>{
-
-if(r.prize==="Delivered Drinks"){
-drinksWon++;
+if(prizeTotals.hasOwnProperty(r.prize)){
+prizeTotals[r.prize]--;
 }
+});
 
-if(r.prize==="Sweet Tub"){
-sweetsWon++;
-}
+let html = "";
 
+Object.entries(prizeTotals).forEach(([prize,count])=>{
+html += `<p>${prize}: ${count} remaining</p>`;
 });
 
 document
-.getElementById("drinksRemaining")
-.innerText =
-"Delivered Drinks Remaining: " +
-(4-drinksWon);
-
-document
-.getElementById("sweetsRemaining")
-.innerText =
-"Sweet Tubs Remaining: " +
-(10-sweetsWon);
+.getElementById("prizesRemaining")
+.innerHTML = html;
 
 }
 
@@ -443,7 +442,7 @@ return;
 
 const results =
 JSON.parse(
-localStorage.getItem("results")
+localStorage.getItem("blackFridayFunResults")
 ) || [];
 
 let csv =
@@ -508,7 +507,7 @@ localStorage.removeItem(
 );
 
 localStorage.removeItem(
-"results"
+"blackFridayFunResults"
 );
 
 location.reload();
@@ -549,7 +548,7 @@ function updateRecentWinners(){
 
 const results =
 JSON.parse(
-localStorage.getItem("results")
+localStorage.getItem("blackFridayFunResults")
 ) || [];
 
 const winners =
@@ -585,7 +584,7 @@ function updateCurrentLeader(){
 
 const results =
 JSON.parse(
-localStorage.getItem("results")
+localStorage.getItem("blackFridayFunResults")
 ) || [];
 
 let centres={};
