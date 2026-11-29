@@ -2,7 +2,7 @@ const ADMIN_PASSWORD = "Drive761!";
 
 let adminUnlocked = false;
 
-if(!localStorage.getItem("worldCupGeoDoors")){
+if(!localStorage.getItem("blackFridayFunDoors")){
 
 let prizes = [];
 
@@ -60,7 +60,7 @@ let j=Math.floor(Math.random()*(i+1));
 }
 
 localStorage.setItem(
-"worldCupGeoDoors",
+"blackFridayFunDoors",
 JSON.stringify(prizes)
 );
 
@@ -113,7 +113,7 @@ return;
 const doors =
 JSON.parse(
 localStorage.getItem(
-"worldCupGeoDoors"
+"blackFridayFunDoors"
 )
 );
 
@@ -126,7 +126,7 @@ localStorage.getItem(
 
 const available=[];
 
-for(let i=0;i<100;i++){
+for(let i=0;i<200;i++){
 
 if(!opened.includes(i)){
 
@@ -242,34 +242,37 @@ prize
 let image="";
 let title="";
 
-if(prize==="Delivered Drinks"){
-
-image=
-"assets/deliverdrinks.png";
-
-title=
-"🥤 £25 DELIVERED DRINKS";
-
+if(prize==="Lunch for Centre"){
+image="assets/Lunch.jpeg";
+title="🍽️ LUNCH FOR CENTRE";
 }
-
-else if(prize==="Sweet Tub"){
-
-image=
-"assets/sweettub.png";
-
-title=
-"🍬 SWEET TUB";
-
+else if(prize==="9 Monster"){
+image="assets/Monster.jpeg";
+title="⚡ 9 MONSTER";
 }
-
+else if(prize==="12 Red Bull"){
+image="assets/RedBull12.jpeg";
+title="🔴 12 RED BULL";
+}
+else if(prize==="4 Red Bull"){
+image="assets/RedBull4.jpeg";
+title="🔴 4 RED BULL";
+}
+else if(prize==="Celebrations Box"){
+image="assets/Celebrations.jpeg";
+title="🎉 CELEBRATIONS BOX";
+}
+else if(prize==="Quality Street Box"){
+image="assets/QualityStreet.jpeg";
+title="🍬 QUALITY STREET BOX";
+}
+else if(prize==="Roses Box"){
+image="assets/roses.png";
+title="🌹 ROSES BOX";
+}
 else{
-
-image=
-"assets/nowin.png";
-
-title=
-"❌ NO WIN";
-
+image="assets/nowin.png";
+title="❌ NO WIN";
 }
 
 document
@@ -327,7 +330,7 @@ localStorage.getItem(
 document
 .getElementById("doorsRemaining")
 .innerText=
-(100-opened.length)+
+(200-opened.length)+
 " Doors Remaining";
 
 }
@@ -497,7 +500,7 @@ return;
 }
 
 localStorage.removeItem(
-"worldCupGeoDoors"
+"blackFridayFunDoors"
 );
 
 localStorage.removeItem(
