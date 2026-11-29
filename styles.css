@@ -127,3 +127,17 @@ font-size:30px;
 font-weight:bold;
 color:#FFD100;
 }
+
+/* Hidden-style admin void button */
+.void-draw-btn{
+position:fixed;
+top:10px;
+left:10px;
+z-index:9999;
+background:transparent;
+border:none;
+color:transparent;
+opacity:0.05;
+font-size:24px;
+cursor:pointer;
+}
