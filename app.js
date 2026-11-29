@@ -266,7 +266,7 @@ image="assets/QualityStreet.jpeg";
 title="🍬 QUALITY STREET BOX";
 }
 else if(prize==="Roses Box"){
-image="assets/roses.png";
+image="assets/Roses2.jpg";
 title="🌹 ROSES BOX";
 }
 else{
